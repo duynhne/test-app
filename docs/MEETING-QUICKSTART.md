@@ -1,20 +1,19 @@
-# Lời v0.3.1 · Phụ đề cuộc họp
+# Lời v0.3.2 · YouTube và cuộc họp
 
-Nếu đã [tải Loi.app từ Actions](MACOS-BUILD.md), mở app rồi chọn **Meeting captions… → Try Demo**. Để họp thật, bắt đầu từ bước 2 trong phần họp thật bên dưới. Chỉ cần Xcode và Rust khi build từ source.
+## Xem video tiếng Anh trên Mac
 
-## Xem trước trong một phút
+1. [Tải Loi.app từ Actions](MACOS-BUILD.md). Thoát bản đang chạy rồi mở bản mới. Nếu dùng source, chạy `make preview` để cài model từ Settings. `make captions` mở thẳng danh sách ứng dụng.
+2. Trong **Speech Models** tải **English** và **Silero VAD**. Chuẩn bị gói English và Vietnamese cho Apple Translation. TinyASR nhận dạng tiếng Anh. Không cần model ASR tiếng Việt cho chiều dịch này.
+3. Mở YouTube bằng Chrome hoặc Safari. Phát một video tiếng Anh có người nói rõ, bật âm thanh của video và tab. Tắt tiếng các tab khác. Lời lấy âm thanh từ ứng dụng đã chọn, không tách tab và không dùng phụ đề có sẵn của YouTube.
+4. Mở **Meeting captions…**. Chờ dòng **English · Silero VAD ready**, chọn tên trình duyệt rồi bấm **Start captions**. Nếu đang tải model hoặc vừa mở trình duyệt, bấm **Refresh** sau khi hoàn tất. Không có nguồn nào được chọn tự động.
+5. Nếu macOS yêu cầu quyền, kiểm tra **System Settings → Privacy & Security → Screen & System Audio Recording** cho Lời. Thoát hẳn ứng dụng, mở lại rồi chọn lại nguồn nếu macOS yêu cầu. [Hướng dẫn của Apple](https://support.apple.com/guide/mac-help/control-access-to-screen-and-system-audio-recording-mchld6aa7d23/mac).
+6. Đợi chữ tiếng Anh xuất hiện. Bản dịch đến sau khi chốt câu. Bấm **VI** để chỉ hiện bản dịch. Kéo bằng tiêu đề, tên ứng dụng hoặc chữ phụ đề. Chiều rộng thay đổi theo cạnh cửa sổ, chiều cao theo nội dung.
 
-Mở Terminal tại thư mục `loi` đã giải nén. Cần Rust theo rust-toolchain.toml và công cụ build GPUI như trong [README](../README.md). Lần đầu Cargo sẽ tải thư viện.
+![Chọn nguồn](screenshots/Loi-v032-Browser.png)
 
-```bash
-make captions
-```
+Nếu chưa có câu nào và phiên gặp lỗi, bấm **Choose app** để chọn lại. Nếu đã có câu, xuất nội dung cần giữ trước khi đóng. Hình minh họa dưới là trường hợp hệ thống báo từ chối quyền.
 
-**Demo** phát lại bốn cặp câu mẫu, mỗi câu cách nhau khoảng 5,5 giây. Không mở mic, thu ứng dụng hay gọi dịch. Đây là cửa sổ GPUI dùng cho cuộc họp. Di chuột vào để hiện lại toolbar sau ba giây. Hết demo, mở **… → Transcript** để thử xem lại hoặc xuất file. Dấu × cho phép bỏ phiên sau khi xác nhận.
-
-![Song ngữ](screenshots/Loi-v030-EN-VI.png)
-
-![Chỉ tiếng Việt](screenshots/Loi-v030-VI.png)
+![Quyền bị từ chối](screenshots/Loi-v032-Permission.png)
 
 ## Họp thật trên macOS 26
 
@@ -50,6 +49,9 @@ make preview
 
 ## Khi có lỗi
 
+- **Silent** cho biết bridge đã gửi khoảng 5 giây âm thanh gần như im lặng. Thử bật tiếng tab, chọn đúng trình duyệt và phát lại video. Nếu video vẫn có tiếng nhưng không có chữ, thử cùng video trong Safari để kiểm tra riêng nguồn.
+- **Couldn’t start captions** cho biết phiên kết thúc trước câu đầu tiên. Đọc dòng lỗi bên dưới. Không tự quy lỗi cho quyền nếu bridge báo sai nguồn, chuyển đổi PCM hay quá tải.
+
 - **Starting** kéo dài có thể do âm thanh chưa tới, quyền đang chờ hoặc model đang nạp. Kiểm tra app đang phát, quyền, rồi Stop meeting. Nếu app đã khởi động lại, chọn lại vì PID có thể thay đổi.
 - **English only** hoặc **[EN]** có thể do thiếu gói dịch Apple hoặc hàng đợi dịch đầy. Bản tiếng Anh vẫn có trong transcript. Lời không tự tải ngôn ngữ và không chuyển nội dung lên máy chủ.
 - **Capture interrupted** xuất hiện nếu app đóng, quyền bị thu hồi, bridge lỗi hoặc bị quá tải. Xuất phần còn lại, kiểm tra quyền và nguồn rồi bắt đầu phiên mới.
@@ -58,7 +60,7 @@ make preview
 
 ## Biên bản nghiệm thu trên Mac
 
-- [ ] Build hai binary, chạy make test-bridge, thử chế độ Demo và hai mức font biên.
+- [ ] Build hai binary, chạy make test-bridge, thử video tiếng Anh và hai mức font biên.
 - [ ] Từ chối quyền, cấp lại, phát âm thanh khác từ ứng dụng thứ hai để kiểm tra cách ly nguồn. Thử đóng app nguồn, tắt mạng, thiếu gói dịch, Pause khi đang nói và Resume.
 - [ ] Thử ghim, kéo, resize, Spaces, fullscreen, màn hình phụ, đổi focus và gõ ở editor. Thử Clipboard với dấu tiếng Việt và Save/Cancel trên hộp thoại.
 - [ ] Kiểm tra khoảng dừng trên timeline, so khớp EN với VI, xuất ba định dạng, kiểm tra không lưu audio. Ghi thời gian nạp và độ trễ p50/p95 cho phiên dài trước khi dùng cho cuộc họp quan trọng.

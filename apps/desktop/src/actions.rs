@@ -53,7 +53,7 @@ impl Desktop {
         let result = (|| -> Result<bool, &'static str> {
             match a {
                 Meeting => {
-                    super::overlay::open(self.p.clone(), self.dir.clone(), false, cx);
+                    super::overlay::open(self.p.clone(), self.dir.clone(), cx);
                     return Ok(false);
                 }
                 Nav(i) => {

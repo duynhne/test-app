@@ -89,4 +89,8 @@ Chạy lệnh cuối trên Linux với renderer Vulkan. Bài caption_modes bấm
 
 ## CI-01 · Kiểm tra gói cá nhân
 
-Chạy `make test-package` và `make test-gpui`. Trên Linux cần Vulkan cho các bài ảnh. Trên macOS, test headless_caption_actions tạo view GPUI với NoopTextSystem để kiểm tra cập nhật trạng thái và lệnh vẽ mà không cần GPU. Quy trình native nằm trong [hướng dẫn CI](../MACOS-BUILD.md). Xác nhận SHA-256, mở bản giải nén bằng Finder, kiểm tra Settings, Try Demo và danh sách ứng dụng trước khi cấp quyền. Phiên thật phải kiểm tra riêng trên thiết bị theo checklist MT-01…11.
+Chạy `make test-package` và `make test-gpui`. Trên Linux cần Vulkan cho các bài ảnh. Trên macOS, test headless_caption_actions tạo view GPUI với NoopTextSystem để kiểm tra cập nhật trạng thái và lệnh vẽ mà không cần GPU. Quy trình native nằm trong [hướng dẫn CI](../MACOS-BUILD.md). Xác nhận SHA-256, mở bản giải nén bằng Finder, kiểm tra Settings, trạng thái model và danh sách ứng dụng trước khi cấp quyền. Phiên thật phải kiểm tra riêng trên thiết bị theo checklist MT-01…11.
+
+## MT-01 và MT-04a
+
+Chạy `make test-bridge` trên macOS, sau đó thử [video và quyền thu](../MEETING-QUICKSTART.md). Xác nhận nút Start bị khóa trước khi chọn nguồn và có cả hai model. Trong phiên thật, thử tắt âm thanh video 6 giây rồi bật lại, kéo bằng tiêu đề và lời thoại, đổi chiều rộng, ghim, đổi chế độ, pause, resume, kiểm tra không thu từ app khác. Nếu có phụ đề đã chốt, phải xuất được kể cả khi nguồn bị đóng.

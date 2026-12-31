@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 · Browser captions and macOS window fixes
+
+- Removed desktop demo playback from production. Browser and meeting sources appear first. Check the English and VAD assets before enabling capture.
+- Added drag regions, a compact recovery view and AppKit panel tests. Hide macOS titlebar controls only on the overlay.
+- Distinguish silence, permission denial, unavailable sources and conversion errors. Preserve finalized captions on interruption.
+
 ## 0.3.1 · macOS CI
 
 - Added push, pull request and manual builds with pinned Actions, Swift tests and a headless GPUI caption test.

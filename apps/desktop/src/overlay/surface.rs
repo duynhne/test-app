@@ -16,6 +16,13 @@ const ICONS: [&str; 8] = [
 fn glyph(i: usize, color: u32, fill: bool) -> Svg {
     svg().data(format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="{}" fill="{}" d="{}"/></svg>"#,if i==0||i==3{3.8}else{1.8},if fill{"black"}else{"none"},ICONS[i]).as_bytes()).size(px(18.)).text_color(rgb(color))
 }
+fn grip() -> Div {
+    div()
+        .w(px(34.))
+        .h(px(4.))
+        .rounded_full()
+        .bg(rgba(0xffffff45))
+}
 fn row() -> Div {
     div().flex().items_center()
 }
@@ -49,14 +56,16 @@ impl Caption {
         self.live.meeting.config().view == View::Bilingual
     }
     fn status(&self) -> &'static str {
-        if self.live.stopped {
+        if self.recoverable() {
+            "No audio"
+        } else if self.live.stopped {
             "Ended"
         } else if self.draining.is_some() {
             "Ending"
         } else if self.live.paused {
             "Paused"
-        } else if self.demo {
-            "Demo"
+        } else if self.quiet {
+            "Silent"
         } else if !self.started {
             "Starting"
         } else {
@@ -104,12 +113,19 @@ impl Caption {
         if !self.notice.is_empty() {
             Some(self.notice.clone())
         } else {
-            self.problem.map(str::to_string)
+            self.problem.map(str::to_string).or_else(|| {
+                (self.quiet && !self.live.stopped && !self.live.paused).then(|| {
+                    "No sound detected. Play a video and unmute the selected app.".to_owned()
+                })
+            })
         }
     }
-    pub(super) fn height(&self, w: &Window) -> u32 {
+    pub(crate) fn height(&self, w: &Window) -> u32 {
         if self.setup {
             return 346;
+        }
+        if self.recoverable() {
+            return 108;
         }
         let note = if self.banner().is_some() { 24 } else { 0 };
         if self.menu == Menu::Review {
@@ -143,10 +159,22 @@ impl Caption {
                 button(Select(i), cx)
                     .px(px(10.))
                     .justify_between()
-                    .h(px(34.))
+                    .h(px(31.))
                     .when(self.selection == Some(i), |d| d.bg(rgb(0x5245aa)))
-                    .child(t.name.clone())
-                    .child(sub(t.bundle.clone()).truncate()),
+                    .gap(px(10.))
+                    .child(
+                        div()
+                            .size(px(12.))
+                            .flex_none()
+                            .rounded_full()
+                            .border_1()
+                            .border_color(rgba(0xffffff65))
+                            .when(self.selection == Some(i), |d| {
+                                d.border_3().border_color(rgb(WHITE)).bg(rgb(ACCENT))
+                            }),
+                    )
+                    .child(div().flex_1().min_w_0().truncate().child(t.name.clone()))
+                    .child(sub(t.bundle.clone()).max_w(px(218.)).truncate()),
             )
         }
         if self.targets.is_empty() {
@@ -154,35 +182,137 @@ impl Caption {
                 sub(if self.loading {
                     "Finding apps…"
                 } else {
-                    "Live capture needs macOS 26 and the Lời bridge. You can try Demo below."
+                    "No source found. Open a browser or meeting app and refresh."
                 })
                 .mt(px(28.)),
             )
         }
-        col().size_full().p(px(18.)).gap(px(12.)).child(row().gap(px(10.)).child(logo(25.)).child(div().text_size(px(17.)).font_weight(FontWeight::SEMIBOLD).child("Meeting captions")).child(div().flex_1()).child(text_btn(Refresh,"Refresh",cx)).child(button(Close,cx).child(glyph(6,WHITE,false))))
- .child(sub("Choose one meeting app. All its audio, including other browser tabs, may be captured."))
- .child(list).child(sub("Get consent before starting. Microphone off. No audio saved."))
- .child(row().gap(px(10.)).child(text_btn(Demo,"Try Demo",cx)).child(div().flex_1()).child(sub(if self.dual(){"EN + VI"}else{"VI"})).child(text_btn(Start,"Start captions",cx).bg(rgb(ACCENT))))
+        let heading = row()
+            .flex_1()
+            .h(px(30.))
+            .gap(px(10.))
+            .cursor_move()
+            .on_mouse_down(MouseButton::Left, panel::begin_drag)
+            .child(logo(25.))
+            .child(
+                div()
+                    .text_size(px(17.))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child("Meeting captions"),
+            )
+            .child(div().flex_1())
+            .child(grip())
+            .child(div().flex_1());
+        let footer = row()
+            .gap(px(10.))
+            .child(
+                sub(if self.loading {
+                    "Checking speech models…"
+                } else if self.ready {
+                    "English · Silero VAD ready"
+                } else {
+                    "Install English + Silero VAD, then refresh."
+                })
+                .text_color(rgb(if self.ready { 0x89ddad } else { 0xf1cf90 }))
+                .min_w_0()
+                .truncate(),
+            )
+            .child(div().flex_1())
+            .child(sub(if self.dual() { "EN + VI" } else { "VI" }))
+            .when(self.can_start(), |d| {
+                d.child(text_btn(Start, "Start captions", cx).bg(rgb(ACCENT)))
+            })
+            .when(!self.can_start(), |d| {
+                d.child(
+                    row()
+                        .h(px(28.))
+                        .rounded(px(7.))
+                        .px(px(10.))
+                        .bg(rgba(0xffffff12))
+                        .text_color(rgb(0xa3a3b0))
+                        .child("Start captions"),
+                )
+            });
+        col()
+            .size_full()
+            .p(px(18.))
+            .gap(px(12.))
+            .child(
+                row()
+                    .gap(px(10.))
+                    .child(heading)
+                    .child(text_btn(Refresh, "Refresh", cx))
+                    .child(button(Close, cx).child(glyph(6, WHITE, false))),
+            )
+            .child(sub(
+                "For YouTube, select your browser. Audio from other tabs may be included.",
+            ))
+            .child(list)
+            .child(sub(
+                "Get consent before starting. Microphone off. No audio saved.",
+            ))
+            .child(footer)
+    }
+    fn failure(&self, cx: &Context<Self>) -> Div {
+        let name = self
+            .selection
+            .and_then(|i| self.targets.get(i))
+            .map_or("", |t| &t.name);
+        col()
+            .size_full()
+            .px(px(16.))
+            .gap(px(4.))
+            .child(
+                row()
+                    .h(px(46.))
+                    .gap(px(8.))
+                    .child(
+                        row()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .gap(px(10.))
+                            .cursor_move()
+                            .on_mouse_down(MouseButton::Left, panel::begin_drag)
+                            .child(logo(24.))
+                            .child(
+                                div()
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .child("Couldn’t start captions"),
+                            )
+                            .child(sub(name.to_owned()).min_w_0().flex_1().truncate()),
+                    )
+                    .child(text_btn(ChooseApp, "Choose app", cx).bg(rgb(ACCENT)))
+                    .child(button(Discard, cx).child(glyph(6, WHITE, false))),
+            )
+            .child(
+                div()
+                    .text_color(rgb(0xf1cf90))
+                    .cursor_move()
+                    .on_mouse_down(MouseButton::Left, panel::begin_drag)
+                    .child(self.problem.unwrap_or("Check the selected app.")),
+            )
     }
     fn header(&self, cx: &Context<Self>) -> Div {
         let dot = if self.live.paused || self.draining.is_some() {
             0xf6bb52
         } else if self.live.stopped {
             SUB
-        } else if self.demo {
-            0xaaa0ff
+        } else if self.quiet {
+            0xf6bb52
         } else {
             0x67d99a
         };
         let mark = row()
             .w(px(118.))
+            .h_full()
             .flex_none()
             .gap(px(9.))
             .child(logo(24.))
             .child(div().size(px(8.)).rounded_full().bg(rgb(dot)))
             .child(self.status())
             .cursor_move()
-            .on_mouse_down(MouseButton::Left, |_, w, _| w.start_window_move());
+            .on_mouse_down(MouseButton::Left, panel::begin_drag);
         let mut tabs = row().p(px(2.)).bg(rgba(0xffffff13)).rounded_full();
         for (b, label, width) in [(true, "EN + VI", 66.), (false, "VI", 42.)] {
             tabs = tabs.child(
@@ -208,13 +338,17 @@ impl Caption {
             .child(mark)
             .child(tabs)
             .child(
-                sub(source.to_owned())
-                    .mx(px(12.))
-                    .truncate()
+                row()
+                    .px(px(12.))
+                    .h_full()
                     .flex_1()
                     .min_w_0()
+                    .when(source.is_empty(), |d| d.justify_center().child(grip()))
+                    .when(!source.is_empty(), |d| {
+                        d.child(sub(source.to_owned()).min_w_0().truncate())
+                    })
                     .cursor_move()
-                    .on_mouse_down(MouseButton::Left, |_, w, _| w.start_window_move()),
+                    .on_mouse_down(MouseButton::Left, panel::begin_drag),
             )
             .child(
                 row()
@@ -377,6 +511,9 @@ impl Render for Caption {
         if self.setup {
             return root.child(self.setup_ui(cx));
         }
+        if self.recoverable() {
+            return root.child(self.failure(cx));
+        }
         let mut content = root
             .px(px(16.))
             .when(self.toolbar, |d| d.child(self.header(cx)));
@@ -392,6 +529,8 @@ impl Render for Caption {
             .min_w_0()
             .gap(px(2.))
             .id("captions")
+            .cursor_move()
+            .on_mouse_down(MouseButton::Left, panel::begin_drag)
             .max_h_full()
             .overflow_y_scroll();
         if self.dual() && !en.is_empty() {

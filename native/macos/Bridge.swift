@@ -16,7 +16,7 @@ private final class Sink: NSObject, SCStreamOutput, SCStreamDelegate {
     private let slots = DispatchSemaphore(value: 32)
     private let downmix = Downmix()
 
-    func stream(_ stream: SCStream, didStopWithError error: Error) { exit(4) }
+    func stream(_ stream: SCStream, didStopWithError error: Error) { exit(captureExit(error, fallback: 4)) }
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
         guard type == .audio, sample.isValid, sample.numSamples > 0 else { return }
@@ -97,6 +97,6 @@ struct Bridge {
                 withExtendedLifetime(sink) {}
             default: exit(2)
             }
-        } catch { exit(3) }
+        } catch { exit(captureExit(error)) }
     }
 }

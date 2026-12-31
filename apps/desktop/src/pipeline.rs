@@ -26,7 +26,23 @@ pub fn targets(input: &[u8]) -> Vec<Target> {
             && !a.bundle.is_empty()
             && a.pid as u32 != std::process::id()
     });
-    apps.sort_by(|a, b| a.name.cmp(&b.name));
+    let priority = |t: &Target| {
+        !matches!(
+            t.bundle.as_str(),
+            "com.google.Chrome"
+                | "com.apple.Safari"
+                | "com.microsoft.edgemac"
+                | "org.mozilla.firefox"
+                | "com.brave.Browser"
+                | "us.zoom.xos"
+                | "com.microsoft.teams2"
+        )
+    };
+    apps.sort_by(|a, b| {
+        priority(a)
+            .cmp(&priority(b))
+            .then_with(|| a.name.cmp(&b.name))
+    });
     apps
 }
 #[cfg(test)]
@@ -91,6 +107,7 @@ pub fn decode_vi(line: &str) -> Option<String> {
         .ok()
         .filter(|s| !s.trim().is_empty())
 }
+#[cfg(test)]
 pub fn replay(index: u64) -> Option<(&'static str, &'static str)> {
     [
         (
@@ -127,6 +144,24 @@ impl Gate {
         state.1 = Some(child);
         true
     }
+    // Only the worker waits after pipe EOF. Release the gate between polls so
+    // Pause/Stop can still kill the child if the process has not exited yet.
+    fn exit_code(&self) -> Option<i32> {
+        for _ in 0..100 {
+            {
+                let mut state = self.0.lock().unwrap();
+                if state.0 {
+                    return None;
+                }
+                if let Some(status) = state.1.as_mut()?.try_wait().ok()? {
+                    state.1.take();
+                    return status.code();
+                }
+            }
+            thread::sleep(std::time::Duration::from_millis(10));
+        }
+        None
+    }
     pub fn close(&self) {
         let mut state = self.0.lock().unwrap();
         state.0 = true;
@@ -143,6 +178,7 @@ impl Gate {
 }
 pub enum Message {
     Ready(u64, u64),
+    Quiet(u64, bool),
     Speech(u64, Event),
     Translation(Job, Option<String>),
     Ended(u64, Option<&'static str>),
@@ -240,6 +276,7 @@ fn capture(
     }
     let mut packet = [0; 1280];
     let mut started = false;
+    let mut signal = Signal::default();
     let emit = |updates: Vec<Event>| -> Result<(), &'static str> {
         for e in updates {
             tx.send(Message::Speech(generation, e))
@@ -260,17 +297,22 @@ fn capture(
             .map_err(|_| "Closed")?;
         }
         let pcm = samples(&packet).ok_or("Invalid audio buffer")?;
+        let before = signal.quiet();
+        signal.observe(&pcm);
+        if before != signal.quiet() {
+            tx.send(Message::Quiet(generation, signal.quiet()))
+                .map_err(|_| "Closed")?;
+        }
         emit(stream.push(&pcm).map_err(|_| "Speech recognition failed")?)?;
     }
     if started {
         emit(stream.finish())?
     }
+    let code = gate.exit_code();
     if gate.closed() {
         Ok(())
-    } else if started {
-        Err("Capture interrupted. Check app, permissions or system load.")
     } else {
-        Err("No audio. Check app and Screen & System Audio Recording permission.")
+        Err(capture_issue(code, started))
     }
 }
 fn translate(gate: Arc<Gate>, work: Receiver<Job>, tx: SyncSender<Message>) {
@@ -304,5 +346,37 @@ fn translate(gate: Arc<Gate>, work: Receiver<Job>, tx: SyncSender<Message>) {
         {
             break;
         }
+    }
+}
+
+// Stable exit codes only. Never copy stderr or the application's name into diagnostics.
+pub(super) fn capture_issue(code: Option<i32>, started: bool) -> &'static str {
+    match code {
+        Some(2) => "Invalid audio source. Choose the app again.",
+        Some(3) => "ScreenCaptureKit could not start. Check the app and macOS settings.",
+        Some(4) => "Audio stream stopped. Reopen the meeting app and try again.",
+        Some(5) => "Audio format conversion failed. Check the audio device.",
+        Some(6) => "Audio processing overloaded. Reduce system load and try again.",
+        Some(7) => "Audio connection closed. Restart Lời.",
+        Some(8) => "Allow Lời in Privacy & Security → Screen & System Audio Recording. Reopen Lời.",
+        Some(9) => "App or display unavailable. Choose an open meeting app.",
+        _ if started => "Capture interrupted. Check the meeting app.",
+        _ => "No audio received. Check the source and try again.",
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Signal(u16);
+impl Signal {
+    // 320 samples at 16 kHz per packet. Never store the samples.
+    pub(super) fn observe(&mut self, pcm: &[f32]) {
+        self.0 = if pcm.iter().any(|v| v.abs() > 0.0001) {
+            0
+        } else {
+            self.0.saturating_add(1)
+        };
+    }
+    pub(super) fn quiet(&self) -> bool {
+        self.0 >= 250
     }
 }

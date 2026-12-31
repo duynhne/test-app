@@ -41,7 +41,7 @@ const ROWS: [&[&str]; 7] = [
         "Export    ·    Markdown, TXT, SRT",
     ],
     &[
-        "Lời    ·    0.3.1",
+        "Lời    ·    0.3.2",
         "Personal desktop assistant",
         "Rust    /    GPUI    /    TinyASR",
     ],

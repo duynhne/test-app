@@ -40,15 +40,17 @@ bridge:
 	$(SWIFT) -O native/macos/Audio.swift native/macos/Bridge.swift -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$(CURDIR)/native/macos/Info.plist" -o "$(BRIDGE_DIR)/loi-bridge"
 
 test-bridge: bridge
+	xcrun clang -fobjc-arc -framework AppKit native/macos/Panel.m native/macos/PanelTests.m -o "$(BRIDGE_DIR)/loi-panel-tests"
+	"$(BRIDGE_DIR)/loi-panel-tests"
 	$(SWIFT) native/macos/Audio.swift native/macos/BridgeTests.swift -o "$(BRIDGE_DIR)/loi-bridge-tests"
 	"$(BRIDGE_DIR)/loi-bridge-tests"
 
 ifeq ($(shell uname -s),Darwin)
-preview: bridge
+preview captions: bridge
 endif
 
 captions:
-	cargo run --locked --manifest-path apps/desktop/Cargo.toml -- --demo
+	cargo run --locked --manifest-path apps/desktop/Cargo.toml -- --captions
 
 .PHONY: test-package test-gpui check-mac app
 test-package:

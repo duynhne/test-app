@@ -5,6 +5,8 @@ use gpui::{px, size};
 #[allow(unsafe_code)]
 pub fn set(w: &mut Window, pinned: bool, height: f32) {
     use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    // GPUI still uses a titled AppKit panel for titlebar: None.
+    w.set_native_titlebar_visibility(false);
     unsafe extern "C" {
         fn loi_panel(raw: *mut std::ffi::c_void, pinned: i32, height: f64);
     }
@@ -21,4 +23,18 @@ pub fn set(w: &mut Window, _: bool, height: f32) {
     if height > 0. {
         w.resize(size(w.viewport_size().width, px(height)))
     }
+}
+
+#[cfg(all(test, feature = "screenshots"))]
+thread_local! { pub static DRAGS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; }
+
+pub fn begin_drag(_: &gpui::MouseDownEvent, window: &mut Window, cx: &mut gpui::App) {
+    cx.stop_propagation();
+    #[cfg(all(test, feature = "screenshots"))]
+    {
+        let _ = window;
+        DRAGS.set(DRAGS.get() + 1);
+    }
+    #[cfg(not(all(test, feature = "screenshots")))]
+    window.start_window_move();
 }

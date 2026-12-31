@@ -1,10 +1,16 @@
 import AVFoundation
 import Foundation
+import ScreenCaptureKit
 
 // No capture, permissions, network, language packs or real user data.
 @main
 struct BridgeTests {
     static func main() throws {
+        let denied = NSError(domain: SCStreamError.errorDomain, code: SCStreamError.Code.userDeclined.rawValue)
+        precondition(captureExit(denied) == 8)
+        precondition(captureExit(CaptureError.missing) == 9)
+        precondition(captureExit(CaptureError.invalid) == 5)
+        precondition(captureExit(NSError(domain: "Other", code: denied.code)) == 3)
         let format = AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 2)!
         let pcm = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4800)!
         pcm.frameLength = 4800

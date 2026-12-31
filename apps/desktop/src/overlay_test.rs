@@ -189,3 +189,136 @@ fn headless_caption_actions() {
     })
     .unwrap();
 }
+
+#[test]
+fn drag_zones_and_empty_failure() {
+    use super::{
+        panel::DRAGS,
+        pipeline::{Message, Target},
+    };
+    use gpui::{
+        HeadlessAppContext, InputEvent, Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, point,
+    };
+    use std::sync::Arc;
+    let mut cx = HeadlessAppContext::new(Arc::new(gpui::NoopTextSystem::new()));
+    let win = cx
+        .open_window(size(px(680.), px(346.)), |_, cx| {
+            cx.new(|_| Caption::new(Prefs::default()))
+        })
+        .unwrap();
+    let press = |cx: &mut HeadlessAppContext, x: f32, y: f32| {
+        cx.update_window(win.into(), |_, w, app| {
+            w.refresh();
+            w.draw(app).clear(app);
+            let position = point(px(x), px(y));
+            w.simulate_mouse_move(position, app);
+            w.dispatch_event(
+                MouseDownEvent {
+                    position,
+                    modifiers: Modifiers::default(),
+                    button: MouseButton::Left,
+                    click_count: 1,
+                    first_mouse: false,
+                }
+                .to_platform_input(),
+                app,
+            );
+            w.dispatch_event(
+                MouseUpEvent {
+                    position,
+                    modifiers: Modifiers::default(),
+                    button: MouseButton::Left,
+                    click_count: 1,
+                }
+                .to_platform_input(),
+                app,
+            );
+        })
+        .unwrap();
+        cx.run_until_parked();
+    };
+    DRAGS.set(0);
+    press(&mut cx, 100., 30.);
+    press(&mut cx, 385., 30.);
+    assert_eq!(DRAGS.get(), 2);
+    win.update(&mut cx, |s, _, _| {
+        for i in 0..5 {
+            s.targets.push(Target {
+                pid: 44 + i,
+                bundle: format!("org.test{i}"),
+                name: format!("Sample {i}"),
+            });
+        }
+    })
+    .unwrap();
+    // At the default height the bottom of row five must be visible above the footer.
+    press(&mut cx, 55., 230.);
+    win.update(&mut cx, |s, _, _| assert_eq!(s.selection, Some(4)))
+        .unwrap();
+    press(&mut cx, 55., 102.);
+    assert_eq!(DRAGS.get(), 2);
+    win.update(&mut cx, |s, _, _| {
+        assert_eq!(s.selection, Some(0));
+        s.setup = false;
+    })
+    .unwrap();
+    press(&mut cx, 360., 20.);
+    press(&mut cx, 222., 23.);
+    assert_eq!(DRAGS.get(), 3);
+    win.update(&mut cx, |s, w, _| {
+        assert!(s.live.meeting.config().view == View::Vietnamese);
+        s.message(Message::Ended(0, Some("Failed")));
+        s.finish();
+        assert!(s.height(w) <= 112);
+    })
+    .unwrap();
+}
+
+#[test]
+fn picker_footer_never_starts_synthetic_captions() {
+    use gpui::{
+        HeadlessAppContext, InputEvent, Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, point,
+    };
+    let mut cx = HeadlessAppContext::new(std::sync::Arc::new(gpui::NoopTextSystem::new()));
+    let win = cx
+        .open_window(size(px(680.), px(346.)), |_, cx| {
+            cx.new(|_| Caption::new(Prefs::default()))
+        })
+        .unwrap();
+    cx.run_until_parked();
+    cx.update_window(win.into(), |_, w, app| {
+        w.refresh();
+        w.draw(app).clear(app);
+        let position = point(px(50.), px(313.));
+        w.simulate_mouse_move(position, app);
+        w.dispatch_event(
+            MouseDownEvent {
+                position,
+                modifiers: Modifiers::default(),
+                button: MouseButton::Left,
+                click_count: 1,
+                first_mouse: false,
+            }
+            .to_platform_input(),
+            app,
+        );
+        w.dispatch_event(
+            MouseUpEvent {
+                position,
+                modifiers: Modifiers::default(),
+                button: MouseButton::Left,
+                click_count: 1,
+            }
+            .to_platform_input(),
+            app,
+        );
+    })
+    .unwrap();
+    cx.run_until_parked();
+    win.update(&mut cx, |s, _, _| {
+        assert!(s.setup);
+        assert!(s.selection.is_none());
+        assert!(s.live.meeting.segments().is_empty());
+    })
+    .unwrap();
+}

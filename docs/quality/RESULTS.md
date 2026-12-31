@@ -1,3 +1,16 @@
+# v0.3.2 · MT-01, MT-04a và CI-01
+
+Các ảnh từ MacBook trên bản 0.3.1 cho thấy nút AppKit chồng lên tiêu đề, khung thừa và phiên Chrome dừng trước gói âm thanh đầu tiên. Bản cũ bỏ mã lỗi helper nên chưa xác định được nguyên nhân riêng của máy này.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Baseline | 98 bài của 0.3.1 trên Linux |
+| RED cửa sổ | `cargo test --locked --manifest-path apps/desktop/Cargo.toml --features screenshots -- drag_zones capture_status recovery_tests` thất bại 3 assertion, nhận 0 thay vì 2 lần kéo, mất lý do nguồn biến mất và không thể chọn lại khi phiên trống |
+| RED trình duyệt | Cùng lệnh với bộ lọc `picker_footer browser_choices distinguish_silent start_needs`, chạy thành hai lượt. Nút cũ phát câu mẫu, thứ tự nguồn chưa đúng, im lặng chưa được phân loại, nút bắt đầu chưa kiểm tra model. Thêm ca click hàng thứ năm vào drag_zones_and_empty_failure, nhận Some(3) thay vì Some(4) |
+| GREEN | Chạy lại test lọc và cả suite. Linux x86_64, Rust 1.101.0, 107 bài khác nhau đạt. make test 44, make test-gpui 52 gồm 45 bài test-ui, make test-package 7, make test-models 2 và desktop --ignored 2. Các bài model dùng giọng tổng hợp, helper test và TinyASR thật |
+| Build | make lint, Clippy desktop, cargo build desktop, actionlint đạt. Ảnh giao diện dùng GPUI Linux headless với danh sách nguồn giả lập. Swift chỉ kiểm tra cú pháp bằng parser |
+| Chưa chạy | Swift, NSPanel, ScreenCaptureKit và Apple Translation trên macOS, thu YouTube, kéo bằng chuột vật lý. make test-bridge có thêm kiểm tra panel ẩn và các mã lỗi. Làm theo [checklist trên máy](../MEETING-QUICKSTART.md) |
+
 # v0.3.1 · CI-01
 
 Linux x86_64, Rust 1.101.0. Tổng **98 test khác nhau đạt** sau khi loại trừ các lần chạy trùng. Không cộng thêm kiểm tra thủ công hoặc lint vào số này.

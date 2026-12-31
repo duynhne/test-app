@@ -1,5 +1,19 @@
 import AVFoundation
 import Foundation
+import ScreenCaptureKit
+
+func captureExit(_ error: Error, fallback: Int32 = 3) -> Int32 {
+    if let failure = error as? CaptureError {
+        switch failure {
+        case .missing: return 9
+        case .invalid: return 5
+        }
+    }
+    let failure = error as NSError
+    if failure.domain == SCStreamError.errorDomain,
+       failure.code == SCStreamError.Code.userDeclined.rawValue { return 8 }
+    return fallback
+}
 
 enum CaptureError: Error { case invalid, missing }
 

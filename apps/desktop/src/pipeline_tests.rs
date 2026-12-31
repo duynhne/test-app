@@ -83,6 +83,7 @@ fn workers_stream_and_translate() {
                 assert!(live.result(&job, &vi.unwrap()));
                 jobs -= 1;
             }
+            Message::Quiet(0, _) => {}
             Message::Ended(0, _) => ended = true,
             _ => panic!("wrong capture generation"),
         }
@@ -108,4 +109,46 @@ fn bridge_check_accepts_empty_and_valid_lists_only() {
 #[test]
 fn bridge_check_runs_list_protocol() {
     assert!(check_bridge());
+}
+
+#[test]
+fn capture_status_distinguishes_permission_source_and_converter() {
+    for (code, hint) in [
+        (8, "Screen & System Audio Recording"),
+        (9, "available"),
+        (5, "format"),
+        (6, "overload"),
+        (3, "start"),
+    ] {
+        assert!(
+            capture_issue(Some(code), false).contains(hint),
+            "exit {code}"
+        );
+    }
+    for code in [None, Some(0), Some(3), Some(4), Some(5), Some(9)] {
+        assert!(!capture_issue(code, false).contains("permission"));
+    }
+    assert_ne!(capture_issue(Some(0), false), capture_issue(Some(0), true));
+}
+
+#[test]
+fn browser_choices_first_without_implicit_capture() {
+    let list=targets(br#"[{"name":"Calendar","bundle":"com.apple.iCal","pid":101001},{"name":"Safari","bundle":"com.apple.Safari","pid":101002},{"name":"Google Chrome","bundle":"com.google.Chrome","pid":101003}]"#);
+    assert_eq!(
+        list.iter().map(|t| t.pid).collect::<Vec<_>>(),
+        [101003, 101002, 101001]
+    );
+}
+
+#[test]
+fn distinguish_silent_video_from_audible_pcm() {
+    let mut signal = Signal::default();
+    for _ in 0..249 {
+        signal.observe(&[0.; 320]);
+    }
+    assert!(!signal.quiet());
+    signal.observe(&[0.; 320]);
+    assert!(signal.quiet());
+    signal.observe(&[0.05; 320]);
+    assert!(!signal.quiet());
 }

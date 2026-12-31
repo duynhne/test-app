@@ -170,8 +170,8 @@ fn main() {
                     ".local/share/loi"
                 })
             });
-        if std::env::args().any(|arg| arg == "--demo") {
-            overlay::open(load(&dir).0, dir, true, cx);
+        if std::env::args().any(|arg| arg == "--captions") {
+            overlay::open(load(&dir).0, dir, cx);
             return;
         }
         let bounds = Bounds::centered(None, size(px(760.), px(520.)), cx);

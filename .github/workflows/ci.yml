@@ -50,7 +50,7 @@ jobs:
           make check-mac
           rustup show
           rustc -Vv
-      - name: Test Swift conversion and app selection
+      - name: Test AppKit panel, Swift conversion and app selection
         run: make test-bridge
       - name: Test desktop and GPUI caption interactions without capture
         run: make test-gpui
