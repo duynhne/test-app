@@ -1,0 +1,2 @@
+* text=auto eol=lf
+vendor/** -text linguist-vendored -whitespace

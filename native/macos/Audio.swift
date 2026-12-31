@@ -1,0 +1,37 @@
+import AVFoundation
+import Foundation
+
+enum CaptureError: Error { case invalid, missing }
+
+func allowed(pid: Int32, bundle: String, actualPID: Int32, actualBundle: String) -> Bool {
+    pid > 0 && !bundle.isEmpty && pid == actualPID && bundle == actualBundle
+}
+
+// One instance per session. Called only from the serial SCStream audio queue.
+final class Downmix {
+    private let mono = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1)!
+    private var converter: AVAudioConverter?
+
+    func convert(_ input: AVAudioPCMBuffer) throws -> Data {
+        guard input.format.sampleRate > 0 else { throw CaptureError.invalid }
+        if converter?.inputFormat != input.format {
+            converter = AVAudioConverter(from: input.format, to: mono)
+        }
+        let capacity = AVAudioFrameCount(ceil(Double(input.frameLength) * 16000 / input.format.sampleRate)) + 256
+        guard let converter, let output = AVAudioPCMBuffer(pcmFormat: mono, frameCapacity: capacity)
+        else { throw CaptureError.invalid }
+        var supplied = false
+        var error: NSError?
+        let result = converter.convert(to: output, error: &error) { _, status in
+            if supplied {
+                status.pointee = .noDataNow
+                return nil
+            }
+            supplied = true
+            status.pointee = .haveData
+            return input
+        }
+        guard result != .error, let pointer = output.floatChannelData?[0] else { throw CaptureError.invalid }
+        return Data(bytes: pointer, count: Int(output.frameLength) * MemoryLayout<Float>.size)
+    }
+}

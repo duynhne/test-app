@@ -1,0 +1,66 @@
+name: Lời CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loi-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Core, TinyASR and packaging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - run: make test-package
+      - run: make test
+      - run: make lint
+
+  desktop:
+    name: macOS 26 · Swift + GPUI · arm64
+    needs: contracts
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '26.0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '3'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Xcode, Metal and Rust
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun swiftc --version
+          if ! xcrun --sdk macosx metal --version; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          make check-mac
+          rustup show
+          rustc -Vv
+      - name: Test Swift conversion and app selection
+        run: make test-bridge
+      - name: Test desktop and GPUI caption interactions without capture
+        run: make test-gpui
+      - name: Build, sign ad hoc, unzip and test the bundled Swift bridge
+        run: make app
+      - name: Upload verified test build
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/Loi-v*-macos-arm64.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

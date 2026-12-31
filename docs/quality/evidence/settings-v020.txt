@@ -1,0 +1,173 @@
+--- red-settings
+test navigation::tests::startup_and_navigation ... ok
+test tests::checksum_enforced ... FAILED
+test tests::cleanup_is_live ... FAILED
+test tests::conflict_preserves_old_key ... FAILED
+test tests::assign_and_reset ... FAILED
+test tests::catalog_checks ... FAILED
+test tests::download_cap ... FAILED
+test tests::defaults_are_private ... FAILED
+test tests::import_is_atomic ... FAILED
+test tests::invalid_settings_rejected ... FAILED
+test tests::local_settings_roundtrip ... FAILED
+test tests::opt_in_only ... FAILED
+test tests::reject_duplicate_and_multiline ... FAILED
+test tests::search_then_delete_by_index ... FAILED
+test tests::date_groups ... FAILED
+test tests::slider_min_max ... FAILED
+test tests::template_scope ... FAILED
+test tests::validated_model_selection ... FAILED
+test tests::slider_rounds ... FAILED
+test tests::version_check ... FAILED
+test tests::vocabulary_roundtrip ... FAILED
+test result: FAILED. 1 passed; 20 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- red2
+test navigation::tests::startup_and_navigation ... ok
+test tests::assign_and_reset ... FAILED
+test tests::bad_archive_never_installs ... FAILED
+test tests::catalog_checks ... FAILED
+test tests::checksum_enforced ... FAILED
+test tests::conflict_preserves_old_key ... FAILED
+test tests::defaults_are_private ... FAILED
+test tests::date_groups ... FAILED
+test tests::download_cap ... FAILED
+test tests::cleanup_is_live ... FAILED
+test tests::import_is_atomic ... FAILED
+test tests::local_settings_roundtrip ... FAILED
+test tests::import_merges_and_does_not_duplicate ... FAILED
+test tests::invalid_keys_from_disk ... FAILED
+test tests::mic_list ... FAILED
+test tests::invalid_settings_rejected ... FAILED
+test tests::opt_in_only ... FAILED
+test tests::search_then_delete_by_index ... FAILED
+test tests::slider_rounds ... FAILED
+test tests::reject_duplicate_and_multiline ... FAILED
+test tests::slider_min_max ... FAILED
+test tests::unchecked_spacing ... FAILED
+test tests::template_scope ... FAILED
+test tests::version_check ... FAILED
+test tests::validated_model_selection ... FAILED
+test tests::vocabulary_roundtrip ... FAILED
+test result: FAILED. 1 passed; 25 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- red-ui
+General -> General
+Shortcut -> Speech Models
+test capture::capture_all_panes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 1.32s
+--- guardred
+test navigation::tests::startup_and_navigation ... ok
+test tests::assign_and_reset ... ok
+test tests::bad_archive_never_installs ... ok
+test tests::date_groups ... ok
+test tests::conflict_preserves_old_key ... ok
+test tests::cleanup_is_live ... ok
+test tests::download_cap ... ok
+test tests::checksum_enforced ... ok
+test tests::defaults_are_private ... ok
+test tests::catalog_checks ... ok
+test tests::import_merges_and_does_not_duplicate ... ok
+test tests::real_pack_roundtrip ... ignored, requires verified gzip and raw model pairs in LOI_MODELS
+test tests::invalid_keys_from_disk ... ok
+test tests::slider_min_max ... ok
+test tests::invalid_settings_rejected ... ok
+test tests::slider_rounds ... ok
+test tests::unchecked_spacing ... ok
+test tests::mic_list ... ok
+test tests::validated_model_selection ... ok
+test tests::local_settings_roundtrip ... ok
+test tests::search_then_delete_by_index ... ok
+test tests::reject_duplicate_and_multiline ... ok
+test tests::microphone_channels_as_strings ... FAILED
+test tests::opt_in_only ... ok
+test tests::template_scope ... ok
+test tests::import_is_atomic ... ok
+test tests::vocabulary_roundtrip ... ok
+test tests::version_check ... ok
+test tests::vocabulary_export_protects_other_files ... FAILED
+test result: FAILED. 26 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- regr
+test exports ... ok
+test reject_unknown_arguments_without_echo ... ok
+test prompt_preview ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test output::tests::require_access_and_consent ... ok
+test output::tests::secure_input_cancels_even_after_confirmation ... ok
+test output::tests::paste_to_confirmed_target_only ... ok
+test output::tests::focus_change_cancels_automatic_insert ... ok
+test output::tests::never_overwrite_new_clipboard_data ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test bilingual_srt_exact ... ok
+test constraints_are_literal_and_not_invented ... ok
+test long_session_and_linebreaks ... ok
+test dictionary_boundary_no_cascade ... ok
+test dictionary_longest_first_and_codes ... ok
+test kaze_sidebar_contract ... ok
+test privacy_defaults ... ok
+test reject_invalid_cues_without_consuming_id ... ok
+test stop_is_terminal_but_review_remains ... ok
+test templates_are_safe_and_distinct ... ok
+test vietnamese_only_and_pending_fallback ... ok
+test mark_toggle_and_questions ... ok
+test mic_is_opt_in ... ok
+test appearance_ranges_and_privacy ... ok
+test partial_replaces_per_source_and_never_exports ... ok
+test pause_discards_drafts_blocks_late_input ... ok
+test late_translation_uses_stable_ids_across_channels ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test invalid_input_is_rejected ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test local_models ... ignored, requires local, verified model packs and a synthetic PCM fixture
+test partial_is_not_final ... ok
+test pcm_shape ... ok
+test respects_join_and_punctuation ... ok
+test replacement_never_appends ... ok
+test broken_assets_rejected ... ok
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- final
+test tests::checksum_enforced ... ok
+test navigation::tests::startup_and_navigation ... ok
+test tests::catalog_checks ... ok
+test tests::cleanup_is_live ... ok
+test tests::assign_and_reset ... ok
+test tests::conflict_preserves_old_key ... ok
+test tests::bad_archive_never_installs ... ok
+test tests::date_groups ... ok
+test tests::defaults_are_private ... ok
+test tests::microphone_channels_as_strings ... ok
+test tests::opt_in_only ... ok
+test tests::real_pack_roundtrip ... ignored, requires verified gzip and raw model pairs in LOI_MODELS
+test tests::reject_duplicate_and_multiline ... ok
+test tests::search_then_delete_by_index ... ok
+test tests::invalid_settings_rejected ... ok
+test tests::slider_min_max ... ok
+test tests::template_scope ... ok
+test tests::unchecked_spacing ... ok
+test tests::validated_model_selection ... ok
+test tests::version_check ... ok
+test tests::vocabulary_export_protects_other_files ... ok
+test tests::vocabulary_roundtrip ... ok
+test tests::slider_rounds ... ok
+test tests::local_settings_roundtrip ... ok
+test tests::import_is_atomic ... ok
+test tests::mic_list ... ok
+test tests::invalid_keys_from_disk ... ok
+test tests::import_merges_and_does_not_duplicate ... ok
+test tests::download_cap ... ok
+test result: ok. 28 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+COMPLETE
+--- models
+test local_models ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 3.23s
+--- unpack
+test tests::real_pack_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 13.82s
+--- qa-final
+General -> General
+Shortcut -> Shortcut
+Speech Models -> Speech Models
+Clean Up -> Clean Up
+Vocabulary -> Vocabulary
+History -> History
+About -> About
+test capture::capture_all_panes ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 14.00s

@@ -1,0 +1,179 @@
+--- redlive
+test export_selected_mode ... FAILED
+test malformed_batch_is_atomic ... FAILED
+test replacement_invalidates_and_preserves_marks ... FAILED
+test stable_when_reviewing ... FAILED
+test resize_by_mode_and_font ... FAILED
+test stop_and_cancel_are_terminal ... FAILED
+test toolbar_timeout ... FAILED
+test partial_is_in_place ... FAILED
+test translation_order_and_identity ... FAILED
+test pause_drops_old_audio_but_keeps_committed_translation ... FAILED
+test result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- redtimed
+test timed_sentences ... FAILED
+test replaced_and_empty_partial ... FAILED
+test bad_word_times ... FAILED
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- redworker
+test pipeline_tests::response_has_one_nonempty_string ... FAILED
+test pipeline_tests::demo_is_bounded ... FAILED
+test pipeline_tests::cleanup_before_translation ... FAILED
+test pipeline_tests::cancel_is_idempotent_and_visible_to_worker ... FAILED
+test pipeline_tests::list_only_named_applications ... FAILED
+test pipeline_tests::audio_exact_frame_and_range ... FAILED
+test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+--- redcaption
+test overlay_test::caption_modes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.67s
+--- redpair
+test overlay::surface::tests::partial_never_pairs_with_old_translation ... FAILED
+test overlay::tests::late_translation_does_not_erase_capture_error ... FAILED
+test overlay::tests::stale_frames_do_not_move_the_clock ... ok
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+--- workerint.red
+test pipeline_tests::workers_stream_and_translate ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.00s
+--- suite3
+test prompt_preview ... ok
+test reject_unknown_arguments_without_echo ... ok
+test exports ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test output::tests::focus_change_cancels_automatic_insert ... ok
+test output::tests::require_access_and_consent ... ok
+test output::tests::never_overwrite_new_clipboard_data ... ok
+test output::tests::paste_to_confirmed_target_only ... ok
+test output::tests::secure_input_cancels_even_after_confirmation ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test appearance_ranges_and_privacy ... ok
+test constraints_are_literal_and_not_invented ... ok
+test bilingual_srt_exact ... ok
+test dictionary_longest_first_and_codes ... ok
+test dictionary_boundary_no_cascade ... ok
+test kaze_sidebar_contract ... ok
+test mark_toggle_and_questions ... ok
+test partial_replaces_per_source_and_never_exports ... ok
+test long_session_and_linebreaks ... ok
+test privacy_defaults ... ok
+test stop_is_terminal_but_review_remains ... ok
+test reject_invalid_cues_without_consuming_id ... ok
+test late_translation_uses_stable_ids_across_channels ... ok
+test pause_discards_drafts_blocks_late_input ... ok
+test templates_are_safe_and_distinct ... ok
+test mic_is_opt_in ... ok
+test vietnamese_only_and_pending_fallback ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test export_selected_mode ... ok
+test replacement_invalidates_and_preserves_marks ... ok
+test resize_by_mode_and_font ... ok
+test pause_drops_old_audio_but_keeps_committed_translation ... ok
+test malformed_batch_is_atomic ... ok
+test stable_when_reviewing ... ok
+test stop_and_cancel_are_terminal ... ok
+test toolbar_timeout ... ok
+test partial_is_in_place ... ok
+test translation_order_and_identity ... ok
+test invalid_input_is_rejected ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test local_models ... ignored, requires local, verified model packs and a synthetic PCM fixture
+test broken_assets_rejected ... ok
+test pcm_shape ... ok
+test partial_is_not_final ... ok
+test replacement_never_appends ... ok
+test respects_join_and_punctuation ... ok
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test hello_to_timed_export ... ignored, requires verified English and Silero models plus a synthetic hello.pcm
+test replaced_and_empty_partial ... ok
+test bad_word_times ... ok
+test timed_sentences ... ok
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test local_models ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 3.96s
+test hello_to_timed_export ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.94s
+test pipeline_tests::audio_exact_frame_and_range ... ok
+test navigation::tests::startup_and_navigation ... ok
+test overlay::surface::tests::partial_never_pairs_with_old_translation ... ok
+test overlay::tests::late_translation_does_not_erase_capture_error ... ok
+test overlay::tests::stale_frames_do_not_move_the_clock ... ok
+test pipeline_tests::workers_stream_and_translate ... ignored, requires the synthetic hello.pcm fixture, real model files and python3
+test tests::bad_archive_never_installs ... ok
+test tests::checksum_enforced ... ok
+test pipeline_tests::response_has_one_nonempty_string ... ok
+test tests::conflict_preserves_old_key ... ok
+test pipeline_tests::cleanup_before_translation ... ok
+test tests::download_cap ... ok
+test pipeline_tests::list_only_named_applications ... ok
+test tests::assign_and_reset ... ok
+test tests::import_is_atomic ... ok
+test tests::cleanup_is_live ... ok
+test tests::defaults_are_private ... ok
+test tests::invalid_settings_rejected ... ok
+test tests::invalid_keys_from_disk ... ok
+test tests::opt_in_only ... ok
+test tests::local_settings_roundtrip ... ok
+test tests::real_pack_roundtrip ... ignored, requires verified gzip and raw model pairs in LOI_MODELS
+test pipeline_tests::demo_is_bounded ... ok
+test tests::date_groups ... ok
+test tests::catalog_checks ... ok
+test tests::microphone_channels_as_strings ... ok
+test tests::slider_rounds ... ok
+test tests::mic_list ... ok
+test pipeline_tests::cancel_is_idempotent_and_visible_to_worker ... ok
+test tests::search_then_delete_by_index ... ok
+test tests::import_merges_and_does_not_duplicate ... ok
+test tests::slider_min_max ... ok
+test tests::unchecked_spacing ... ok
+test tests::version_check ... ok
+test tests::validated_model_selection ... ok
+test tests::vocabulary_roundtrip ... ok
+test tests::vocabulary_export_protects_other_files ... ok
+test tests::reject_duplicate_and_multiline ... ok
+test tests::template_scope ... ok
+test result: ok. 37 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test pipeline_tests::workers_stream_and_translate ... ok
+test tests::real_pack_roundtrip ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 37 filtered out; finished in 9.54s
+test capture::capture_all_panes ... ok
+test navigation::tests::startup_and_navigation ... ok
+test overlay::surface::tests::partial_never_pairs_with_old_translation ... ok
+test overlay::tests::late_translation_does_not_erase_capture_error ... ok
+test overlay::tests::stale_frames_do_not_move_the_clock ... ok
+test overlay_test::caption_modes ... ok
+test overlay_test::transcript_review_and_back ... ok
+test pipeline_tests::audio_exact_frame_and_range ... ok
+test pipeline_tests::cancel_is_idempotent_and_visible_to_worker ... ok
+test pipeline_tests::cleanup_before_translation ... ok
+test pipeline_tests::demo_is_bounded ... ok
+test pipeline_tests::list_only_named_applications ... ok
+test pipeline_tests::response_has_one_nonempty_string ... ok
+test pipeline_tests::workers_stream_and_translate ... ignored, requires the synthetic hello.pcm fixture, real model files and python3
+test tests::assign_and_reset ... ok
+test tests::bad_archive_never_installs ... ok
+test tests::catalog_checks ... ok
+test tests::checksum_enforced ... ok
+test tests::cleanup_is_live ... ok
+test tests::conflict_preserves_old_key ... ok
+test tests::date_groups ... ok
+test tests::defaults_are_private ... ok
+test tests::download_cap ... ok
+test tests::import_is_atomic ... ok
+test tests::import_merges_and_does_not_duplicate ... ok
+test tests::invalid_keys_from_disk ... ok
+test tests::invalid_settings_rejected ... ok
+test tests::local_settings_roundtrip ... ok
+test tests::mic_list ... ok
+test tests::microphone_channels_as_strings ... ok
+test tests::opt_in_only ... ok
+test tests::real_pack_roundtrip ... ignored, requires verified gzip and raw model pairs in LOI_MODELS
+test tests::reject_duplicate_and_multiline ... ok
+test tests::search_then_delete_by_index ... ok
+test tests::slider_min_max ... ok
+test tests::slider_rounds ... ok
+test tests::template_scope ... ok
+test tests::unchecked_spacing ... ok
+test tests::validated_model_selection ... ok
+test tests::version_check ... ok
+test tests::vocabulary_export_protects_other_files ... ok
+test tests::vocabulary_roundtrip ... ok
+DONE

@@ -1,0 +1,97 @@
+== loi-core.red ==
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test bilingual_srt_exact ... FAILED
+test dictionary_boundary_no_cascade ... FAILED
+test dictionary_longest_first_and_codes ... FAILED
+test kaze_sidebar_contract ... FAILED
+test late_translation_uses_stable_ids_across_channels ... FAILED
+test long_session_and_linebreaks ... FAILED
+test mark_toggle_and_questions ... FAILED
+test mic_is_opt_in ... FAILED
+test partial_replaces_per_source_and_never_exports ... FAILED
+test pause_discards_drafts_blocks_late_input ... FAILED
+test privacy_defaults ... FAILED
+test reject_invalid_cues_without_consuming_id ... FAILED
+test stop_is_terminal_but_review_remains ... FAILED
+test templates_are_safe_and_distinct ... FAILED
+test vietnamese_only_and_pending_fallback ... FAILED
+test constraints_are_literal_and_not_invented ... FAILED
+test appearance_ranges_and_privacy ... FAILED
+test result: FAILED. 0 passed; 17 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+== loi.red ==
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test reject_unknown_arguments_without_echo ... FAILED
+test prompt_preview ... FAILED
+test exports ... FAILED
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+== adapter.red ==
+test local_models ... ignored, requires local, verified model packs and a synthetic PCM fixture
+test partial_is_not_final ... FAILED
+test pcm_shape ... FAILED
+test replacement_never_appends ... FAILED
+test respects_join_and_punctuation ... FAILED
+test broken_assets_rejected ... FAILED
+test result: FAILED. 0 passed; 5 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+== asrcli.red ==
+test invalid_input_is_rejected ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+== out.red ==
+test output::tests::focus_change_cancels_automatic_insert ... FAILED
+test output::tests::paste_to_confirmed_target_only ... FAILED
+test output::tests::never_overwrite_new_clipboard_data ... FAILED
+test output::tests::require_access_and_consent ... FAILED
+test output::tests::secure_input_cancels_even_after_confirmation ... FAILED
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+== nav.red ==
+test tests::startup_and_navigation ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== check3.log ==
+test tests::startup_and_navigation ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test prompt_preview ... ok
+test reject_unknown_arguments_without_echo ... ok
+test exports ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test output::tests::require_access_and_consent ... ok
+test output::tests::secure_input_cancels_even_after_confirmation ... ok
+test output::tests::never_overwrite_new_clipboard_data ... ok
+test output::tests::paste_to_confirmed_target_only ... ok
+test output::tests::focus_change_cancels_automatic_insert ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test bilingual_srt_exact ... ok
+test dictionary_boundary_no_cascade ... ok
+test long_session_and_linebreaks ... ok
+test mark_toggle_and_questions ... ok
+test constraints_are_literal_and_not_invented ... ok
+test pause_discards_drafts_blocks_late_input ... ok
+test late_translation_uses_stable_ids_across_channels ... ok
+test mic_is_opt_in ... ok
+test partial_replaces_per_source_and_never_exports ... ok
+test dictionary_longest_first_and_codes ... ok
+test kaze_sidebar_contract ... ok
+test vietnamese_only_and_pending_fallback ... ok
+test templates_are_safe_and_distinct ... ok
+test appearance_ranges_and_privacy ... ok
+test privacy_defaults ... ok
+test stop_is_terminal_but_review_remains ... ok
+test reject_invalid_cues_without_consuming_id ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test invalid_input_is_rejected ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test local_models ... ignored, requires local, verified model packs and a synthetic PCM fixture
+test partial_is_not_final ... ok
+test replacement_never_appends ... ok
+test pcm_shape ... ok
+test broken_assets_rejected ... ok
+test respects_join_and_punctuation ... ok
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test local_models ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 4.34s
+== gp2.log ==
+test navigation::tests::startup_and_navigation ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

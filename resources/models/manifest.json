@@ -1,0 +1,37 @@
+{
+  "origin": "https://github.com/dkaraush/tinyasr",
+  "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+  "local_only": true,
+  "packs": [
+    {
+      "file": "en-ru-uk.tzf.gz",
+      "hash": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+      "bytes": 33400935,
+      "bundled": false,
+      "languages": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "oid": "b3c9fc7d8f0270eaeae847dfb85d43e81450308f"
+    },
+    {
+      "file": "silero_vad.onnx.gz",
+      "hash": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+      "bytes": 1936861,
+      "bundled": false,
+      "languages": [],
+      "oid": "a7c248644718ed29544de783889463a292995045"
+    },
+    {
+      "file": "vi.tzf.gz",
+      "hash": "3181dd5e2382c447fb09e204b90dd43f5cf93d44dab32ee20bb2b162cee139bb",
+      "bytes": 36794081,
+      "bundled": false,
+      "languages": [
+        "vi"
+      ],
+      "oid": "eeb9ddeb0ea627bf6e808eb1381d3c5a2d6fd790"
+    }
+  ]
+}
