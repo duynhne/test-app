@@ -2,9 +2,9 @@
 
 Ứng dụng giọng nói cá nhân cho macOS, thiết kế hướng đến Windows và Linux. Nói để soạn prompt, dịch tin nhắn và đọc phụ đề cuộc họp Anh–Việt. Rust core, GPUI và TinyASR. Mặc định không ghi âm hoặc lưu transcript.
 
-**v0.3.2 · [Build Loi.app bằng GitHub Actions](docs/MACOS-BUILD.md)**
+**v0.3.3 · [Build Loi.app bằng GitHub Actions](docs/MACOS-BUILD.md)**
 
-Giải nén source rồi push nội dung thư mục `loi` lên root repo private, bao gồm `.github`. Sau khi **Actions → Lời CI** thành công, tải **Loi-v0.3.2-macos-arm64.zip** ở mục Artifacts, giải nén và mở **Loi.app**. Dành cho Apple Silicon, macOS 26+. Bản thử ký ad hoc, chưa notarize.
+Giải nén source rồi push nội dung thư mục `loi` lên root repo private, bao gồm `.github`. Sau khi **Actions → Lời CI** thành công, tải **Loi-v0.3.3-macos-arm64.zip** ở mục Artifacts, giải nén và mở **Loi.app**. Dành cho Apple Silicon, macOS 26+. Bản thử ký ad hoc, chưa notarize.
 
 Lời có [phụ đề nổi và dịch Anh–Việt](docs/MEETING-QUICKSTART.md) cùng [7 mục Settings](docs/spec/SETTINGS.md). Bản source cá nhân, chưa có DMG. Đã kiểm thử GPUI và TinyASR trên Linux. Chưa kiểm chứng thu và dịch cuộc họp thật trên Mac.
 
@@ -12,9 +12,9 @@ Lời có [phụ đề nổi và dịch Anh–Việt](docs/MEETING-QUICKSTART.md
 
 1. Trong Speech Models, tải English và Silero VAD. Cài English và Vietnamese trong macOS Translation để dịch.
 2. Phát video có lời nói tiếng Anh. Vào **Meeting captions…**, chọn đúng trình duyệt và bấm **Start captions**. Chỉ phát tiếng ở một tab trong trình duyệt đã chọn.
-3. Cấp quyền khi macOS yêu cầu. Xem [cách xử lý lỗi âm thanh](docs/MEETING-QUICKSTART.md). Kéo bằng tiêu đề, tên nguồn hoặc chữ phụ đề. Kéo cạnh bên để đổi chiều rộng.
+3. Trong bộ chọn chia sẻ của macOS, chọn lại đúng ứng dụng đã chọn ở Lời và xác nhận chia sẻ. Resume mở bộ chọn lần nữa. Xem [cách xử lý lỗi âm thanh](docs/MEETING-QUICKSTART.md). Kéo bằng tiêu đề, tên nguồn hoặc chữ phụ đề. Kéo cạnh bên để đổi chiều rộng.
 
-![Chọn ứng dụng](docs/screenshots/Loi-v032-Browser.png)
+![Chọn ứng dụng](docs/screenshots/Loi-v033-Browser.png)
 
 ## Phát triển từ source trên Mac
 

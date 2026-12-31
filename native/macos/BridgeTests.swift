@@ -6,6 +6,19 @@ import ScreenCaptureKit
 @main
 struct BridgeTests {
     static func main() throws {
+        var picker = SelectionGate(pid: 99, bundle: "org.test")
+        precondition(!picker.accept([]))
+        precondition(!picker.accept([(99, "org.test"), (23, "other")]))
+        precondition(!picker.accept([(99, "other")]))
+        precondition(!picker.accept([(98, "org.test")]))
+        precondition(picker.accept([(99, "org.test")]))
+        precondition(!picker.accept([(99, "org.test")]))
+        var cancelled = SelectionGate(pid: 99, bundle: "org.test")
+        cancelled.cancel()
+        precondition(!cancelled.accept([(99, "org.test")]))
+        let config = pickerConfiguration()
+        precondition(config.allowedPickerModes == [.singleApplication])
+        precondition(!config.allowsChangingSelectedContent)
         let denied = NSError(domain: SCStreamError.errorDomain, code: SCStreamError.Code.userDeclined.rawValue)
         precondition(captureExit(denied) == 8)
         precondition(captureExit(CaptureError.missing) == 9)

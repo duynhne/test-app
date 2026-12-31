@@ -3032,7 +3032,7 @@ version = "0.1.0"
 
 [[package]]
 name = "loi-desktop"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "flate2",
  "gpui",

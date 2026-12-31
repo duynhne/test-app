@@ -1,6 +1,6 @@
 # Meeting Translator · EN → VI
 
-Xem [hướng dẫn v0.3.2](../MEETING-QUICKSTART.md) và [runtime đã triển khai](../architecture/LIVE.md). Tài liệu này mô tả cả những mục tiêu sau v0.3.0, gồm dual audio, lưu SQLite và nghiệm thu trên máy thật.
+Xem [hướng dẫn v0.3.3](../MEETING-QUICKSTART.md) và [runtime đã triển khai](../architecture/LIVE.md). Tài liệu này mô tả cả những mục tiêu sau v0.3.0, gồm dual audio, lưu SQLite và nghiệm thu trên máy thật.
 
 Tình huống chính là nghe họp Teams, Google Meet hoặc Zoom với tai nghe, đọc phụ đề tiếng Việt và kiểm tra câu gốc khi cần. Trước khi bắt đầu, xác nhận quyền và sự đồng ý ghi nhận hội thoại. Đây là phụ đề văn bản. Không phát âm thanh dịch ngược vào cuộc họp.
 

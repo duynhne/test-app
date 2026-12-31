@@ -1,12 +1,13 @@
-# Trạng thái v0.3.2 · CI và bản thử macOS
+# Trạng thái v0.3.3 · CI và bản thử macOS
 
 Bản phát triển cá nhân. Đã build và kiểm tra trên Linux x86_64, GPUI headless và model thật. Code macOS 26, quyền hệ thống và dịch trực tiếp còn cần nghiệm thu trên Mac. Xem [cách chạy](MEETING-QUICKSTART.md), [bằng chứng](quality/RESULTS.md) và [việc tiếp theo](NEXT.md).
 
 | ID | Đã triển khai | Cần kiểm tra hoặc bổ sung |
 |---|---|---|
-| CI-01 | [CI và đóng gói app](MACOS-BUILD.md), test layout và kiểm tra giao tiếp với bridge | v0.3.1 mở được trên Mac, ảnh thực tế cho thấy lỗi kéo và thu Chrome. Chờ xác nhận v0.3.2 |
+| CI-01 | [CI và đóng gói app](MACOS-BUILD.md), test layout và kiểm tra giao tiếp với bridge | v0.3.1 mở được trên Mac, ảnh thực tế cho thấy lỗi kéo và thu Chrome. Chờ xác nhận v0.3.3 |
 | SET-01…07 | [Settings](spec/SETTINGS.md), thêm nút Meeting captions… | Hộp thoại, mic, IME và theme native |
 | MT-04a | Thêm vùng kéo, ẩn nút hệ thống, trạng thái sẵn sàng và chọn lại khi lỗi | Cần chạy test AppKit trên runner và kéo trên MacBook |
+| MT-01b | Chia sẻ từng phiên bằng bộ chọn macOS, xác nhận PID và bundle, không hỏi quyền liệt kê màn hình | Cần nghiệm thu Chrome và Safari trên Mac, gồm hủy và Resume |
 | MT-01 | P0. Chọn nguồn, ScreenCaptureKit, PCM mono, TinyASR timestamp, draft và final | Thu thực, quyền và drift khi họp dài |
 | MT-02 | P0. Dịch EN → VI theo câu đã chốt qua Apple Translation, fallback EN | Xác minh gói Apple, độ trễ, lỗi provider trên Mac |
 | MT-03 | P0. Hai chế độ chuyển tại chỗ | Nghiệm thu với giọng thật |

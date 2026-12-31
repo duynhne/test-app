@@ -94,3 +94,13 @@ Chạy `make test-package` và `make test-gpui`. Trên Linux cần Vulkan cho c�
 ## MT-01 và MT-04a
 
 Chạy `make test-bridge` trên macOS, sau đó thử [video và quyền thu](../MEETING-QUICKSTART.md). Xác nhận nút Start bị khóa trước khi chọn nguồn và có cả hai model. Trong phiên thật, thử tắt âm thanh video 6 giây rồi bật lại, kéo bằng tiêu đề và lời thoại, đổi chiều rộng, ghim, đổi chế độ, pause, resume, kiểm tra không thu từ app khác. Nếu có phụ đề đã chốt, phải xuất được kể cả khi nguồn bị đóng.
+
+## MT-01b · Quyền chia sẻ theo phiên
+
+Trên macOS 26 mở bản 0.3.3 từ Applications. Phát một video có tiếng Anh và chọn Chrome. Kiểm tra các trường hợp sau mà không cần reset TCC.
+
+1. Hủy bộ chọn macOS. Kỳ vọng Sharing cancelled, không có phụ đề, có thể chọn lại.
+2. Chọn Chrome ở Lời và Safari trong macOS. Kỳ vọng từ chối nguồn trước khi tạo SCStream.
+3. Chọn Chrome ở cả hai nơi. Kỳ vọng Live và transcript. Không được hỏi lại quyền liệt kê toàn màn hình. Nếu không có PCM sau 20 giây kể từ lúc stream chạy, kỳ vọng thông báo timeout.
+4. Pause và Resume. Xác nhận lại nguồn. Đóng Chrome khi đang thu. Kiểm tra dữ liệu đã chốt vẫn xuất được, không tự chuyển nguồn, không còn tiến trình thu sau khi đóng panel.
+5. Nếu có lỗi, ghi phiên bản hệ điều hành, mã build, bước xảy ra và dòng trạng thái. Không thu thập nội dung cuộc họp.

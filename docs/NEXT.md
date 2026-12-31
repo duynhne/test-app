@@ -1,4 +1,4 @@
-# Bàn giao v0.3.2
+# Bàn giao v0.3.3
 
 Đọc AGENTS.md, [trạng thái](STATUS.md), [thiết kế runtime](architecture/LIVE.md), [cách chạy và checklist](MEETING-QUICKSTART.md). Chạy make test, make lint, make test-ui trước khi sửa.
 

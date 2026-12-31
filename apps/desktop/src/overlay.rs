@@ -654,7 +654,7 @@ mod source_shots {
             assert_eq!(image.dimensions(), (1360, 2 * height as u32));
             if let Some(dir) = std::env::var_os("LOI_SHOTS") {
                 image
-                    .save(std::path::PathBuf::from(dir).join(format!("Loi-v032-{name}.png")))
+                    .save(std::path::PathBuf::from(dir).join(format!("Loi-v033-{name}.png")))
                     .unwrap()
             }
         }

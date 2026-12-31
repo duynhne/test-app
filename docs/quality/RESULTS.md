@@ -1,3 +1,12 @@
+# v0.3.3 · MT-01b
+
+Ảnh thực tế 0.3.2 cho thấy macOS báo từ chối dù Settings hiển thị đã cấp quyền. Chưa đủ bằng chứng để kết luận do chữ ký, bản cài cũ hay chính sách thiết bị. Chuyển sang SCContentSharingPicker để người dùng xác nhận một ứng dụng cho từng phiên. Xem [nghiệm thu trên máy](TESTING.md).
+
+- Baseline 0.3.2 đạt 107 bài trên Linux.
+- RED trước khi sửa. `make test-package` thất bại ở test_session_consent_only do còn gọi SCShareableContent. `cargo test --locked --manifest-path apps/desktop/Cargo.toml -- picker_ consent_protocol` có 4 assertion thất bại về hủy, chờ chọn nguồn, mã lỗi và phiên bản helper.
+- GREEN trên Linux. Chạy lại các lệnh trên và toàn bộ suite đạt 112 bài khác nhau. Bao gồm make test 44, make test-gpui 56 (đã gồm 49 bài test-ui), test-package 8, test-models 2 và desktop --ignored 2. Có dùng audio tổng hợp và helper test. Đã kiểm tra actionlint, make lint, Clippy desktop và build Linux.
+- Chưa chạy Swift compiler, AppKit, bộ chọn, quyền thu, Apple Translation hay Chrome thật trên Mac. Parser Swift chỉ kiểm tra cú pháp. CI trên macos-26 sẽ chạy test logic của SelectionGate và kiểm tra giao thức helper trong gói đã giải nén. Không mở bộ chọn trên runner.
+
 # v0.3.2 · MT-01, MT-04a và CI-01
 
 Các ảnh từ MacBook trên bản 0.3.1 cho thấy nút AppKit chồng lên tiêu đề, khung thừa và phiên Chrome dừng trước gói âm thanh đầu tiên. Bản cũ bỏ mã lỗi helper nên chưa xác định được nguyên nhân riêng của máy này.

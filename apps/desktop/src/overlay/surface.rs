@@ -56,7 +56,9 @@ impl Caption {
         self.live.meeting.config().view == View::Bilingual
     }
     fn status(&self) -> &'static str {
-        if self.recoverable() {
+        if self.problem == Some(pipeline::PICKER_CANCELLED) && self.recoverable() {
+            "Cancelled"
+        } else if self.recoverable() {
             "No audio"
         } else if self.live.stopped {
             "Ended"
@@ -105,7 +107,7 @@ impl Caption {
         } else if self.started {
             "Listening for English…"
         } else {
-            "Starting on-device recognition…"
+            "Confirm the same app in the macOS sharing picker…"
         };
         (String::new(), info.to_owned(), None)
     }
@@ -245,7 +247,7 @@ impl Caption {
                     .child(button(Close, cx).child(glyph(6, WHITE, false))),
             )
             .child(sub(
-                "For YouTube, select your browser. Audio from other tabs may be included.",
+                "Select an app, then confirm it in macOS. Browser audio can include other tabs.",
             ))
             .child(list)
             .child(sub(
@@ -275,11 +277,13 @@ impl Caption {
                             .cursor_move()
                             .on_mouse_down(MouseButton::Left, panel::begin_drag)
                             .child(logo(24.))
-                            .child(
-                                div()
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .child("Couldn’t start captions"),
-                            )
+                            .child(div().font_weight(FontWeight::SEMIBOLD).child(
+                                if self.status() == "Cancelled" {
+                                    "Sharing cancelled"
+                                } else {
+                                    "Couldn’t start captions"
+                                },
+                            ))
                             .child(sub(name.to_owned()).min_w_0().flex_1().truncate()),
                     )
                     .child(text_btn(ChooseApp, "Choose app", cx).bg(rgb(ACCENT)))
@@ -589,5 +593,32 @@ mod tests {
         let (en, vi, id) = s.caption();
         assert!(en.contains("rollout") && vi.contains("triển khai") && id == Some(1));
         assert_eq!(s.draft_line(), Some("Are we"));
+    }
+}
+
+#[cfg(test)]
+mod picker_tests {
+    use super::{Caption, Prefs};
+    use crate::pipeline::Message;
+    #[test]
+    fn picker_hint_stops_after_first_frame() {
+        let mut s = Caption::new(Prefs::default());
+        s.setup = false;
+        assert!(s.caption().1.contains("macOS"));
+        s.message(Message::Ready(0, 150));
+        assert!(!s.caption().1.contains("macOS"));
+    }
+    #[test]
+    fn cancelled_capture_is_not_a_system_settings_failure() {
+        let mut s = Caption::new(Prefs::default());
+        s.setup = false;
+        s.message(Message::Ended(
+            0,
+            Some(crate::pipeline::capture_issue(Some(10), false)),
+        ));
+        s.finish();
+        assert!(s.recoverable());
+        assert_eq!(s.status(), "Cancelled");
+        assert!(s.live.meeting.segments().is_empty());
     }
 }

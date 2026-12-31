@@ -70,6 +70,9 @@ pub(super) fn valid_list(success: bool, bytes: &[u8]) -> bool {
 
 pub fn check_bridge() -> bool {
     list_output().is_some_and(|out| valid_list(out.status.success(), &out.stdout))
+        && helper()
+            .and_then(|mut c| c.arg("picker-protocol").output().ok())
+            .is_some_and(|out| picker_compatible(out.status.success(), &out.stdout))
 }
 
 pub fn list() -> Vec<Target> {
@@ -262,7 +265,7 @@ fn capture(
     }
     let mut child = helper()
         .ok_or("Bridge unavailable")?
-        .arg("audio")
+        .arg("pick-audio")
         .arg(target.pid.to_string())
         .arg(target.bundle)
         .stdin(Stdio::null())
@@ -358,7 +361,13 @@ pub(super) fn capture_issue(code: Option<i32>, started: bool) -> &'static str {
         Some(5) => "Audio format conversion failed. Check the audio device.",
         Some(6) => "Audio processing overloaded. Reduce system load and try again.",
         Some(7) => "Audio connection closed. Restart Lời.",
-        Some(8) => "Allow Lời in Privacy & Security → Screen & System Audio Recording. Reopen Lời.",
+        Some(8) => {
+            "macOS declined sharing. Check Screen & System Audio Recording or device policy."
+        }
+        Some(10) => PICKER_CANCELLED,
+        Some(11) => "Select the same app in Lời and the macOS picker. No audio was captured.",
+        Some(12) => "Could not open the macOS picker. Close other sharing sessions and retry.",
+        Some(13) => "Audio timed out. Play a video in the selected app and retry.",
         Some(9) => "App or display unavailable. Choose an open meeting app.",
         _ if started => "Capture interrupted. Check the meeting app.",
         _ => "No audio received. Check the source and try again.",
@@ -379,4 +388,9 @@ impl Signal {
     pub(super) fn quiet(&self) -> bool {
         self.0 >= 250
     }
+}
+
+pub const PICKER_CANCELLED: &str = "Sharing cancelled. Select an app when you’re ready.";
+pub(super) fn picker_compatible(success: bool, bytes: &[u8]) -> bool {
+    success && bytes == b"single-app-v1\n"
 }

@@ -91,3 +91,17 @@ class WorkflowTests(unittest.TestCase):
         for line in ci.splitlines():
             if "uses:" in line:
                 self.assertRegex(line, r"@[0-9a-f]{40}\b")
+
+
+class PickerPolicy(unittest.TestCase):
+    def test_session_consent_only(self):
+        swift = "\n".join(p.read_text() for p in (ROOT / "native/macos").glob("*.swift")
+                          if not p.name.endswith("Tests.swift"))
+        self.assertNotIn("SCShareableContent.", swift)
+        self.assertIn("SCContentSharingPicker.shared", swift)
+        self.assertIn("allowedPickerModes = [.singleApplication]", swift)
+        self.assertIn("allowsChangingSelectedContent = false", swift)
+        self.assertIn("filter.includedApplications", swift)
+        self.assertNotIn("SCContentFilter(display:", swift)
+        self.assertIn("captureMicrophone = false", swift)
+        self.assertNotIn("CGRequestScreenCaptureAccess", swift)

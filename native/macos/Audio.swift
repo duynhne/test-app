@@ -49,3 +49,33 @@ final class Downmix {
         return Data(bytes: pointer, count: Int(output.frameLength) * MemoryLayout<Float>.size)
     }
 }
+
+// Single-use gate. Only the main thread mutates it. No capture is started
+// unless the application selected by the system matches the requested process.
+struct SelectionGate {
+    let pid: Int32
+    let bundle: String
+    private(set) var closed = false
+
+    init(pid: Int32, bundle: String) {
+        self.pid = pid
+        self.bundle = bundle
+    }
+
+    mutating func accept(_ sources: [(Int32, String)]) -> Bool {
+        guard !closed, sources.count == 1, let source = sources.first,
+              allowed(pid: pid, bundle: bundle, actualPID: source.0, actualBundle: source.1)
+        else { return false }
+        closed = true
+        return true
+    }
+
+    mutating func cancel() { closed = true }
+}
+
+func pickerConfiguration() -> SCContentSharingPickerConfiguration {
+    var config = SCContentSharingPickerConfiguration()
+    config.allowedPickerModes = [.singleApplication]
+    config.allowsChangingSelectedContent = false
+    return config
+}

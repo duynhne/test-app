@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 · Per-session macOS sharing
+
+- Replace broad screen enumeration with the native single-application sharing picker. Require the same PID and bundle before starting. Resume requires a new selection.
+- Distinguish cancellation, mismatched sources, policy denial, picker startup and missing PCM. Verify the packaged bridge protocol without requesting capture.
+- Test the native picker and actual browser audio on a Mac before relying on this build.
+
 ## 0.3.2 · Browser captions and macOS window fixes
 
 - Removed desktop demo playback from production. Browser and meeting sources appear first. Check the English and VAD assets before enabling capture.

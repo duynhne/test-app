@@ -8,7 +8,9 @@ import sys
 action = sys.argv[1]
 if action == "list":
     print(json.dumps([{"pid":2147483646,"bundle":"test.fake","name":"Synthetic"}]))
-elif action == "audio":
+elif action == "picker-protocol":
+    print("single-app-v1")
+elif action == "pick-audio":
     assert sys.argv[2:] == ["2147483646","test.fake"]
     pcm = pathlib.Path(os.environ["LOI_MODELS"],"hello.pcm").read_bytes()
     for (sample,) in struct.iter_unpack("<h", pcm):

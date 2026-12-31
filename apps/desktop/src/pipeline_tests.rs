@@ -152,3 +152,27 @@ fn distinguish_silent_video_from_audible_pcm() {
     signal.observe(&[0.05; 320]);
     assert!(!signal.quiet());
 }
+
+#[test]
+fn picker_exit_codes_never_send_users_back_to_the_same_switch() {
+    for (code, hint) in [
+        (8, "declined"),
+        (10, "cancelled"),
+        (11, "same app"),
+        (12, "open"),
+        (13, "timed out"),
+    ] {
+        let text = capture_issue(Some(code), false);
+        assert!(text.contains(hint), "code {code} gave {text}");
+        assert!(!text.contains("Allow Lời"));
+        assert!(!text.contains("Reopen Lời"));
+    }
+}
+
+#[test]
+fn consent_protocol_rejects_mixed_bridge_versions() {
+    assert!(picker_compatible(true, b"single-app-v1\n"));
+    assert!(!picker_compatible(false, b"single-app-v1\n"));
+    assert!(!picker_compatible(true, b"[]"));
+    assert!(!picker_compatible(true, b"single-app-v1 junk"));
+}
